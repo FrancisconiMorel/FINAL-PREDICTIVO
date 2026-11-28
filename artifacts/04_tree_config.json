@@ -1,0 +1,53 @@
+{
+  "model": "DecisionTreeRegressor",
+  "selected_on": "5-fold CV MAE on data/dev.csv; test not opened yet",
+  "features": [
+    "Income_Category",
+    "Total_Relationship_Count",
+    "Months_on_book",
+    "Customer_Age",
+    "Dependent_count"
+  ],
+  "preprocessing": "same as artifacts/02_best_candidate.json (income_ord with Unknown=-1, income_unknown flag, numeric passthrough)",
+  "params": {
+    "criterion": "absolute_error",
+    "max_depth": 3,
+    "min_samples_leaf": 400,
+    "random_state": 42
+  },
+  "grid": {
+    "max_depth": [
+      2,
+      3
+    ],
+    "criterion": [
+      "absolute_error",
+      "squared_error"
+    ],
+    "min_samples_leaf": [
+      1,
+      20,
+      50,
+      100,
+      200,
+      400,
+      600,
+      800
+    ]
+  },
+  "cv": {
+    "type": "KFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "validation_mae_cv5": 4996.047086945263,
+  "validation_mae_per_fold": [
+    4931.695743368292,
+    4828.887592592592,
+    5158.052222222222,
+    5007.48413580247,
+    5054.115740740741
+  ],
+  "sklearn_version": "1.9.1"
+}

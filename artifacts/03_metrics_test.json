@@ -1,0 +1,35 @@
+{
+  "model": "HistGradientBoosting (ronda 2)",
+  "config_source": "artifacts/02_best_candidate.json (fixed; test not used for tuning)",
+  "trained_on": "data/dev.csv (all rows)",
+  "n_train": 8101,
+  "n_test": 2026,
+  "validation_mae_cv5": 4939.331858807217,
+  "validation_mae_per_fold": [
+    4861.903513762772,
+    4753.829700381555,
+    5153.379625803106,
+    4992.5517988428965,
+    4934.994655245755
+  ],
+  "train_mae_full_dev": 4785.062711923704,
+  "test_mae": 4967.615139801419,
+  "test_mae_bootstrap_ci95": [
+    4701.462998105728,
+    5209.4715805137375
+  ],
+  "test_minus_validation": 28.28328099420196,
+  "reference_test_mae": {
+    "global_median_from_dev": 5974.358736426457,
+    "income_median_from_dev": 4996.849605133268
+  },
+  "gain_vs_income_median": {
+    "validation": 60.06521648543185,
+    "test": 29.234465331848696,
+    "test_bootstrap_ci95": [
+      -41.64998263393129,
+      104.82605458290467
+    ]
+  },
+  "sklearn_version": "1.9.1"
+}

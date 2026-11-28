@@ -1,0 +1,37 @@
+{
+  "tree_config": {
+    "criterion": "absolute_error",
+    "max_depth": 3,
+    "min_samples_leaf": 400,
+    "random_state": 42
+  },
+  "validation_mae": {
+    "tree": 4996.047086945263,
+    "hgb": 4939.331858807217,
+    "income_median": 4999.397075292649
+  },
+  "test_mae": {
+    "tree": 5004.897482724581,
+    "hgb": 4967.615139801419,
+    "income_median": 4996.849605133268
+  },
+  "tree_minus_hgb_test": {
+    "usd": 37.282342923162105,
+    "usd_ci95": [
+      -32.7,
+      112.0
+    ],
+    "pct": 0.7505078769981521,
+    "pct_ci95": [
+      -0.66,
+      2.27
+    ]
+  },
+  "tree_minus_income_median_test": {
+    "usd": 8.047877591313409,
+    "usd_ci95": [
+      -5.5,
+      21.3
+    ]
+  }
+}

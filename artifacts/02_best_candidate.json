@@ -1,0 +1,91 @@
+{
+  "candidate": "HistGradientBoosting (ronda 2)",
+  "selected_on": "5-fold CV MAE on data/dev.csv (validation used for model selection; test not used)",
+  "target": "Credit_Limit",
+  "features": [
+    "Income_Category",
+    "Total_Relationship_Count",
+    "Months_on_book",
+    "Customer_Age",
+    "Dependent_count"
+  ],
+  "cv": {
+    "type": "KFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "preprocessing": {
+    "Income_Category": {
+      "income_ord": {
+        "encoder": "OrdinalEncoder",
+        "categories": [
+          "Less than $40K",
+          "$40K - $60K",
+          "$60K - $80K",
+          "$80K - $120K",
+          "$120K +"
+        ],
+        "handle_unknown": "use_encoded_value",
+        "unknown_value": -1,
+        "note": "Unknown is not in categories, so it is encoded as -1"
+      },
+      "income_unknown": {
+        "encoder": "OneHotEncoder",
+        "categories": [
+          "Unknown"
+        ],
+        "handle_unknown": "ignore"
+      }
+    },
+    "numeric_passthrough": [
+      "Total_Relationship_Count",
+      "Months_on_book",
+      "Customer_Age",
+      "Dependent_count"
+    ]
+  },
+  "model": {
+    "class": "HistGradientBoostingRegressor",
+    "params": {
+      "categorical_features": "from_dtype",
+      "early_stopping": false,
+      "interaction_cst": null,
+      "l2_regularization": 1.0,
+      "learning_rate": 0.08,
+      "loss": "absolute_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 300,
+      "max_leaf_nodes": 6,
+      "min_samples_leaf": 40,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "cv_mae": {
+    "mean": 4939.331858807217,
+    "std_between_folds": 133.471959081271,
+    "per_fold": [
+      4861.903513762772,
+      4753.829700381555,
+      5153.379625803106,
+      4992.5517988428965,
+      4934.994655245755
+    ]
+  },
+  "baselines_cv_mae": {
+    "global_median": 6019.381744906741,
+    "income_median": 4999.397075292649
+  },
+  "income_only_control_cv_mae": 4999.410888690803,
+  "sklearn_version": "1.9.1"
+}
